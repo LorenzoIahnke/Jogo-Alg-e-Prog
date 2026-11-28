@@ -7,41 +7,7 @@
 #define ALTURA_PAINEL 100
 
 int esperarTecla(Jogo *j);
-
-const char* selecionarMapa(){
-    InitWindow(600, 400, "Selecione o Mapa");
-    SetTargetFPS(60);
-
-    const char* arquivoSelecionado = NULL;
-
-    while(!WindowShouldClose()){
-        BeginDrawing();
-        ClearBackground(LIGHTGRAY);
-
-        DrawText("JOGUINHO LEGAL DE ALG E PROG!", 80, 50, 20, BLUE);
-        DrawText("Selecione o Mapa", 120, 110, 18, GRAY);
-
-        DrawText("[1] Mapa Fácil", 150, 170, 18, GREEN);
-        DrawText("[2] Mapa Normal", 150, 210, 18, YELLOW);
-        DrawText("[3] Mapa Difícil", 150, 250, 18, RED);
-
-        EndDrawing();
-
-        if(IsKeyPressed(KEY_ONE)){
-            arquivoSelecionado = "mapas/mapa1.txt";
-            break;
-        }
-        else if(IsKeyPressed(KEY_TWO)){
-            arquivoSelecionado = "mapas/mapa2.txt";
-        }
-        else if(IsKeyPressed(KEY_THREE)){
-            arquivoSelecionado = "mapas/mapa3.txt";
-        }
-    }
-    CloseWindow();
-    return arquivoSelecionado;
-}
-
+const char* selecionarMapa();
 
 int main(){
     setlocale(LC_ALL, "Potuguese");
@@ -111,3 +77,41 @@ int main(){
 
     return 0;
 }
+
+
+const char* selecionarMapa(){
+    InitWindow(600, 400, "Selecione o Mapa");
+    SetTargetFPS(60);
+
+    const char* arquivoSelecionado = NULL;
+
+    while(!WindowShouldClose()){
+        BeginDrawing();
+        ClearBackground(LIGHTGRAY);
+
+        DrawText("JOGUINHO LEGAL DE ALG E PROG!", 80, 50, 20, BLUE);
+        DrawText("Selecione o Mapa", 120, 110, 18, GRAY);
+
+        DrawText("[1] Mapa Fácil", 150, 170, 18, GREEN);
+        DrawText("[2] Mapa Normal", 150, 210, 18, YELLOW);
+        DrawText("[3] Mapa Difícil", 150, 250, 18, RED);
+
+        EndDrawing();
+
+        if(IsKeyPressed(KEY_ONE)){
+            arquivoSelecionado = "mapas/mapa1.txt";
+            break;
+        }
+        else if(IsKeyPressed(KEY_TWO)){
+            arquivoSelecionado = "mapas/mapa2.txt";
+            break;
+        }
+        else if(IsKeyPressed(KEY_THREE)){
+            arquivoSelecionado = "mapas/mapa3.txt";
+            break;
+        }
+    }
+    CloseWindow();
+    return arquivoSelecionado;
+}
+
