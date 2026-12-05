@@ -125,6 +125,14 @@ int carregarMapa(const char *mapa, Jogo *j){
 
 
 int movimentoValido(Jogo *j, int comando){
+
+    if(comando != KEY_D || comando != KEY_RIGHT ||
+       comando != KEY_S || comando != KEY_DOWN ||
+       comando != KEY_W || comando != KEY_UP ||
+       comando != KEY_A || comando != KEY_LEFT){
+        return 0;
+       }
+
     int nl = j->linhaJ;
     int nc = j->colunaJ;
 
@@ -151,12 +159,10 @@ void desenharJogo(Jogo *j){
             char cel = j->mapa[i][k];
 
             if(cel == '#'){
-                DrawRectangle(posx, posy, TAM_CELULA,
-                              TAM_CELULA, SKYBLUE);
+                DrawRectangle(posx, posy, TAM_CELULA, TAM_CELULA, SKYBLUE);
             }
             else{
-                DrawRectangle(posx, posy, TAM_CELULA,
-                              TAM_CELULA, LIGHTGRAY);
+                DrawRectangle(posx, posy, TAM_CELULA, TAM_CELULA, LIGHTGRAY);
 
                 if(cel == 'C'){
                     DrawCircle(posx + 15, posy + 15, 8, YELLOW);
@@ -179,8 +185,7 @@ void desenharJogo(Jogo *j){
                 }
             }
 
-            DrawRectangleLines(posx, posy, TAM_CELULA,
-                               TAM_CELULA, BLACK);
+            DrawRectangleLines(posx, posy, TAM_CELULA, TAM_CELULA, BLACK);
         }
     }
 

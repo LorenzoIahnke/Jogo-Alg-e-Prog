@@ -52,8 +52,8 @@ int mostrarFimDeJogo(Jogo *j, int resultado){
         }
 
         DrawText(TextFormat("Cristais: %d (minimo: %d)", j->cristais, j->minimoCristais), 20, 80, 18, BLACK);
-        DrawText("\n[R] Jogar Denovo: ", 20, 200, 18, BLUE);
-        DrawText("[Q] Sair: ", 20, 200, 18, RED);
+        DrawText("[R] Jogar Denovo: ", 20, 200, 18, BLUE);
+        DrawText("[Q] Sair: ", 20, 230, 18, RED);
 
         EndDrawing();
 

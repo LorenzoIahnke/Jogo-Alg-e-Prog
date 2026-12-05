@@ -7,24 +7,37 @@
 #define ALTURA_PAINEL 100
 
 int esperarTecla(Jogo *j);
-const char* selecionarMapa();
+int selecionarMapa();
 
 int main(){
-    setlocale(LC_ALL, "Potuguese");
+    setlocale(LC_ALL, "Portuguese");
     Jogo jogo;
     int comando, resultado, jogarDenovo;
+    int dificuldade;
 
     do{
-        const char *arquivoMapa = selecionarMapa();
+        dificuldade = selecionarMapa();
 
-        if(arquivoMapa == NULL){
+        if(dificuldade == 0){
             return 0;
         }
 
+        const char *arquivoMapa;
+
+        if(dificuldade == 1){
+            arquivoMapa = "mapas/mapa1.txt";
+        }
+        else if(dificuldade == 2){
+            arquivoMapa = "mapas/mapa2.txt";
+        }
+        else{
+            arquivoMapa = "mapas/mapa3.txt";
+        }
+
         if(!carregarMapa(arquivoMapa, &jogo)){
-            printf("Erro ao carregar %s: %s. \n", arquivoMapa, jogo.mensagem);
             return 1;
         }
+
 
         int largura = jogo.colunas * TAM_CELULA;
         if(largura < 500) largura = 500;
@@ -50,11 +63,15 @@ int main(){
                 jogo.turnos++;
                 processarCasa(&jogo);
 
+                if(jogo.energia < 0){
+                    jogo.energia = 0;
+                }
+
                 if(chegouNaSaida(&jogo)){
                     if(jogo.cristais >= jogo.minimoCristais){
                         resultado = VITORIA;
                     }else{
-                        printf("Cristais insuficientes para sair!\n");
+                        strcpy(jogo.mensagem, "Cristais insuficientes para sair!\n");
                     }
                 }
 
@@ -62,7 +79,7 @@ int main(){
                     resultado = DERROTA;
                 }
             }else{
-                printf("Movimento inválido!!\n");
+                strcpy(jogo.mensagem, "Movimento inválido!!\n");
             }
         }
 
@@ -78,40 +95,43 @@ int main(){
     return 0;
 }
 
+int selecionarMapa(){
 
-const char* selecionarMapa(){
     InitWindow(600, 400, "Selecione o Mapa");
     SetTargetFPS(60);
 
-    const char* arquivoSelecionado = NULL;
+    int escolha = 0;
 
     while(!WindowShouldClose()){
+
         BeginDrawing();
         ClearBackground(LIGHTGRAY);
 
         DrawText("JOGUINHO LEGAL DE ALG E PROG!", 80, 50, 20, BLUE);
         DrawText("Selecione o Mapa", 120, 110, 18, GRAY);
 
-        DrawText("[1] Mapa Fácil", 150, 170, 18, GREEN);
+        DrawText("[1] Mapa Facil", 150, 170, 18, GREEN);
         DrawText("[2] Mapa Normal", 150, 210, 18, YELLOW);
-        DrawText("[3] Mapa Difícil", 150, 250, 18, RED);
+        DrawText("[3] Mapa Dificil", 150, 250, 18, RED);
 
         EndDrawing();
 
         if(IsKeyPressed(KEY_ONE)){
-            arquivoSelecionado = "mapas/mapa1.txt";
+            escolha = 1;
             break;
         }
         else if(IsKeyPressed(KEY_TWO)){
-            arquivoSelecionado = "mapas/mapa2.txt";
+            escolha = 2;
             break;
         }
         else if(IsKeyPressed(KEY_THREE)){
-            arquivoSelecionado = "mapas/mapa3.txt";
+            escolha = 3;
             break;
         }
     }
+
     CloseWindow();
-    return arquivoSelecionado;
+
+    return escolha;
 }
 
