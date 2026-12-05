@@ -6,7 +6,7 @@ Jogo foi desenvolvido no CodeBlocks na linguagem C, e compilado e rodado no Wind
 
 ### Integrantes
 - Lorenzo Iahnke de Souza - Cartão: 00615626
-- Henrique Pontes Guedes - Cartão: 
+- Henrique Pontes Guedes - Cartão: 00619694
 
 ---
 ## Divisão de Responsabilidades
