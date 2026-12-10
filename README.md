@@ -4,6 +4,15 @@
 Aqui você encontrará tudo sobre o jogo, desde suas regras mais básicas até como rodá-lo em seu computador.
 Jogo foi desenvolvido no CodeBlocks na linguagem C, e compilado e rodado no Windows Subsystem for Linux (WSL).
 
+### Integrantes
+- Lorenzo Iahnke de Souza - Cartão: 00615626
+- Henrique Pontes Guedes - Cartão: 00619694
+
+---
+## Divisão de Responsabilidades
+- Lorenzo Iahnke de Souza: Escreveu todos os códigos em C do projeto, além do Relatório, do arquivo README.md e da apresentação
+- Henrique Pontes Guedes: Ajudou em regras de negócios como a quantidade de energia recebida e o mínimo de cristais necessários
+
 ---
 
 ## Objetivo 
@@ -64,6 +73,33 @@ Usando o mapa 2 como exemplo, ao digitar "2", essa tela abre:
 
 A interface é bem simples e intuitiva. Para andar basta digitar o famoso "W A S D" ou até mesmo as setas. Se o jogador chega na saída ou perde, ele poderá jogar novamente digitando "R", mas para sair basta digitar "Q" ou somente "Esc". O jogador também pode desistir no meio do jogo, digitando "Q". 
 
+## Caminho De Vitória
+
+Essa seção contém como passar do mapa com o mínimo de cristais
+
+Mapa Utilizado: Normal (mapa2.txt) - Cristais mínimos: 3
+
+Sequência de Movimentos:
+- Clicar `S` ou `↓` 4x
+- Coletar o primeiro cristal
+- Clicar `D` ou `→` 3x
+- Coletar o Evento Aleatório (+ 1 Cristal e +2 Energia)
+- Clicar `D` ou `→` 1x
+- Clicar `W` ou `↑` 4x
+- Clicar `D` ou `→` 4x
+- Coletar último cristal
+- Clicar `D` ou `→` 5x
+- Clicar `S` ou `↓` 4x
+- Vencer o Jogo
+
+Energia Inicial: 35
+
+Energia Restante Ao Chegar Na Saída: 10
+
+Cristais Coletados: 3
+
+Resultado: Vitória
+
 ## Elementos do Mapa
 
 O labirinto é formado por diferentes símbolos, cada um representando um elemento do jogo:
@@ -90,5 +126,33 @@ O projeto está dividido nos seguintes arquivos:
 * `jogo.h`: contém as definições e os protótipos utilizados pelos arquivos do projeto.
 * `mapas/`: contém os arquivos `.txt` com os três mapas disponíveis.
 
+---
 
-    
+## Extensões e Limitações do Projeto
+
+A feature principal que foi adicionada ao projeto original foi a inclusão de 3 mapas divididos em níveis de dificuldade (Fácil, Normal, Difícil), permitindo que o usuário escolha deliberadamente o nível desejado
+
+A principal limitação foi a falta da função "int telaCabe()", devido a falta de conhecimento de como ela poderia ser desenvolvida
+
+---
+
+## Testes
+
+| Teste | Resultado Esperado | Resultado Obtido |
+| :--- | :---: | ---: |
+| Carregar Mapa Válido | Mapa Carregado Corretamente | ✅ |
+| Arquivo Inexistente | Identificar Erro de Abertura | ✅ |
+| Linha Com Tamanho Incorreto | Rejeitar Mapa | ✅ |
+| Símbolo Inválido | Rejeitar Mapa | ✅ |
+| Dois Jogadores `P` | Rejeitar Mapa | ❌ ✅ |
+| Movimento Contra Parede | Impedir Movimento | ✅ |
+| Movimento Pra Fora Do Mapa | Impedir Movimento | ✅ |
+| Coletar Cristal | Incrementar Cristais | ✅ |
+| Recuperar Energia `R` | Adicionar 5 de Energia | ✅ |
+| Cair Em Uma Armadilha `A` | Retirar 3 De Energia | ✅ |
+| Consumir Evento | Não Permite Coleta Repetida | ✅ |
+| Sair Sem Cristais Suficientes | Não Permite Vitória | ✅ |
+| Vitória | Encerrar Com O Estado De Vitória | ✅ |
+| Derrota | Encerrar Com O Estado De Derrota | ✅ |
+| Desistência | Encerrar Partida | ✅ |
+| Jogar Novamente | Restaurar O Estado Inicial | ✅ |
