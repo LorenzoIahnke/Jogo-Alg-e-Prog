@@ -126,10 +126,10 @@ int carregarMapa(const char *mapa, Jogo *j){
 
 int movimentoValido(Jogo *j, int comando){
 
-    if(comando != KEY_D || comando != KEY_RIGHT ||
-       comando != KEY_S || comando != KEY_DOWN ||
-       comando != KEY_W || comando != KEY_UP ||
-       comando != KEY_A || comando != KEY_LEFT){
+    if(comando != KEY_D && comando != KEY_RIGHT &&
+       comando != KEY_S && comando != KEY_DOWN &&
+       comando != KEY_W && comando != KEY_UP &&
+       comando != KEY_A && comando != KEY_LEFT){
         return 0;
        }
 
